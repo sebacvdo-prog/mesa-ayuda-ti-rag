@@ -215,37 +215,42 @@ class HistorialConVentanaYResumen(BaseChatMessageHistory):
 # Registro de sesiones
 # ---------------------------------------------------------------------------
 
-_SESIONES: dict[str, HistorialConVentanaYResumen] = {}
+_SESIONES: dict[tuple[str, str], HistorialConVentanaYResumen] = {}
 
 
 def obtener_historial(
-    session_id: str = "default", resumidor: Resumidor | None = None
+    session_id: str = "default", resumidor: Resumidor | None = None, *, perfil: str = "usuario_final"
 ) -> HistorialConVentanaYResumen:
-    """Devuelve el historial de una sesión, creándolo si no existe.
+    """Devuelve el historial de una sesión y perfil, creándolo si no existe.
 
     Es la función que consume ``RunnableWithMessageHistory``.
 
     Args:
         session_id: Identificador de la sesión.
         resumidor: Resumidor a usar al crear la sesión.
+        perfil: Contexto de autorización; desconocido usa ``usuario_final``.
 
     Returns:
         Historial de la sesión.
     """
-    if session_id not in _SESIONES:
-        _SESIONES[session_id] = HistorialConVentanaYResumen(
+    from src.guardrails import normalizar_perfil
+
+    clave = (session_id, normalizar_perfil(perfil))
+    if clave not in _SESIONES:
+        _SESIONES[clave] = HistorialConVentanaYResumen(
             session_id=session_id, resumidor=resumidor
         )
-    return _SESIONES[session_id]
+    return _SESIONES[clave]
 
 
 def reiniciar_sesion(session_id: str = "default") -> None:
-    """Elimina el historial de una sesión.
+    """Elimina los historiales de ambos perfiles de una sesión.
 
     Args:
         session_id: Identificador de la sesión a limpiar.
     """
-    _SESIONES.pop(session_id, None)
+    for clave in [c for c in _SESIONES if c[0] == session_id]:
+        _SESIONES.pop(clave, None)
 
 
 def sesiones_activas() -> list[str]:
@@ -254,4 +259,4 @@ def sesiones_activas() -> list[str]:
     Returns:
         Lista de ``session_id``.
     """
-    return list(_SESIONES)
+    return list(dict.fromkeys(session_id for session_id, _perfil in _SESIONES))

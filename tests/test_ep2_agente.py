@@ -375,6 +375,9 @@ def test_integracion_manual_cierra_bd_y_limpia_directorio_sin_api(entorno, tmp_p
     cache = tmp_path / "cache"
     monkeypatch.setattr(config, "DIR_CACHE", cache)
     monkeypatch.setattr(config, "RUTA_BD", ruta)
+    # El argumento por defecto de ConectorITSM se fija al importar el módulo;
+    # cambiar config.RUTA_BD no lo actualiza. No depender del ITSM local ignorado.
+    monkeypatch.setattr("src.ep2.herramientas.ConectorITSM", lambda: ConectorITSM(ruta))
     monkeypatch.setattr("sys.argv", ["check_ep2_agent", "--caso", "nota"])
     monkeypatch.setattr("src.ep2.agente.AgenteEP2", lambda servicio: AgenteEP2(
         servicio, llm=modelo(llamar("registrar_nota_ticket", {

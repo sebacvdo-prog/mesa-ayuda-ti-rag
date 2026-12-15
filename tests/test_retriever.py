@@ -397,7 +397,7 @@ def test_datos_estructurados_se_arman_solo_si_hay_identificadores(
     assert retriever.consultar_datos_estructurados("¿Cómo conecto la VPN?", conector) == ""
 
     bloque = retriever.consultar_datos_estructurados(
-        "¿En qué estado está el ticket INC-2026-0412?", conector
+        "¿En qué estado está el ticket INC-2026-0412?", conector, perfil="agente"
     )
     assert "INC-2026-0412" in bloque
     assert "escalado" in bloque

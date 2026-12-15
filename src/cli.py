@@ -12,6 +12,8 @@ Uso:
 
 from __future__ import annotations
 
+from uuid import uuid4
+
 import argparse
 import sys
 
@@ -106,7 +108,7 @@ def imprimir_fuentes(respuesta: RespuestaAsistente | None) -> None:
 
 
 def consultar(
-    asistente: AsistenteMesaAyuda, pregunta: str, perfil: str
+    asistente: AsistenteMesaAyuda, pregunta: str, perfil: str, session_id: str = "default"
 ) -> RespuestaAsistente | None:
     """Ejecuta una consulta capturando los errores esperables.
 
@@ -119,7 +121,7 @@ def consultar(
         La respuesta, o ``None`` si la consulta no se pudo completar.
     """
     try:
-        return asistente.responder(pregunta, perfil=perfil)
+        return asistente.responder(pregunta, perfil=perfil, session_id=session_id)
     except config.ErrorDeCuota as error:
         print(f"\n{error}")
     except FileNotFoundError as error:
@@ -137,6 +139,7 @@ def bucle_conversacion(asistente: AsistenteMesaAyuda, perfil: str) -> None:
         perfil: Perfil inicial.
     """
     imprimir_encabezado(perfil)
+    session_id = f"cli-{uuid4()}"
     ultima: RespuestaAsistente | None = None
 
     while True:
@@ -157,7 +160,7 @@ def bucle_conversacion(asistente: AsistenteMesaAyuda, perfil: str) -> None:
             print(AYUDA_COMANDOS)
             continue
         if comando == "/reiniciar":
-            asistente.reiniciar()
+            asistente.reiniciar(session_id)
             ultima = None
             print("Memoria de la conversación borrada.")
             continue
@@ -171,10 +174,11 @@ def bucle_conversacion(asistente: AsistenteMesaAyuda, perfil: str) -> None:
                 continue
             nuevo = "usuario_final" if partes[1].startswith("usuario") else "agente"
             perfil = nuevo
+            ultima = None
             print(f"Perfil cambiado a: {perfil}")
             continue
 
-        respuesta = consultar(asistente, entrada, perfil)
+        respuesta = consultar(asistente, entrada, perfil, session_id)
         if respuesta is not None:
             ultima = respuesta
             imprimir_respuesta(respuesta)

@@ -759,7 +759,7 @@ def detectar_entidades(consulta: str) -> dict[str, list[str]]:
 
 
 def consultar_datos_estructurados(
-    consulta: str, conector: ConectorITSM | None = None
+    consulta: str, conector: ConectorITSM | None = None, *, perfil: str = "usuario_final"
 ) -> str:
     """Arma el bloque DATOS DEL ITSM con lo que se pueda resolver por SQL.
 
@@ -770,10 +770,16 @@ def consultar_datos_estructurados(
     Args:
         consulta: Texto del usuario, todavía sin enmascarar.
         conector: Conector a usar. Si es ``None`` se crea uno por defecto.
+        perfil: ``agente`` permite todas estas lecturas; el resto solo SLA.
 
     Returns:
         Texto formateado con los datos encontrados, o cadena vacía.
     """
+    # La frontera de autorización es previa a cualquier lectura restringida.
+    # Como en EP2, SLA es interno público; tickets, directorio y CMDB requieren agente.
+    from src.guardrails import normalizar_perfil
+
+    perfil = normalizar_perfil(perfil)
     conector = conector or ConectorITSM()
     if not conector.disponible():
         return ""
@@ -781,7 +787,7 @@ def consultar_datos_estructurados(
     entidades = detectar_entidades(consulta)
     bloques: list[str] = []
 
-    for id_ticket in entidades["tickets"][:3]:
+    for id_ticket in (entidades["tickets"][:3] if perfil == "agente" else []):
         ticket = conector.estado_de_ticket(id_ticket)
         if ticket is None:
             bloques.append(f"Ticket {id_ticket}: no existe en el ITSM.")
@@ -811,7 +817,7 @@ def consultar_datos_estructurados(
             f"  Aplica a: {sla['descripcion']}"
         )
 
-    for rut in entidades["ruts"][:2]:
+    for rut in (entidades["ruts"][:2] if perfil == "agente" else []):
         usuario = conector.usuario_por_rut(rut)
         if usuario is None:
             bloques.append(f"RUT {rut}: sin registro en el directorio del ITSM.")

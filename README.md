@@ -6,6 +6,23 @@ Asistente conversacional con **Retrieval-Augmented Generation (RAG)** que apoya 
 
 El sistema recupera el procedimiento aplicable a cada consulta desde la base documental interna y externa, complementa con datos del ITSM vía SQL, y entrega al agente una respuesta con pasos numerados, diagnóstico probable, tiempo comprometido según el SLA, criterio de escalamiento y cita de la fuente.
 
+## EFT — Notebook y seguridad EP1
+
+El [Notebook demostrativo](notebooks/EFT_demostracion.ipynb) reutiliza los módulos
+existentes y funciona por defecto sin API keys ni solicitudes a Groq: sus nuevas
+ejecuciones son simuladas, con SQLite/FAISS locales y datos sintéticos. Separa
+los resultados nuevos de las evidencias históricas reales y simuladas.
+Las [instrucciones Windows, límites y validación](docs/eft_preparacion.md)
+explican las dependencias opcionales y la ejecución con un kernel real.
+Los [IE1–IE12 oficiales suministrados por el equipo](docs/eft_trazabilidad.md)
+tienen una matriz distinta de la pauta EP2.
+
+EP1 aplica el perfil al bloque SQL: usuario final solo consulta SLA; tickets,
+directorio y CMDB requieren `agente` explícito. La API directa sin perfil usa
+`usuario_final`. Historial y resumen se separan por sesión y perfil; Streamlit
+asigna una sesión web única y limpia la vista al cambiar de perfil. Los perfiles
+siguen siendo declarados por la aplicación, sin autenticación empresarial.
+
 ## Observabilidad EP3 — Ejecución para evaluación académica
 
 Instrumentación opcional v2, compatible con eventos v1, con SQLite exclusiva,
