@@ -14,6 +14,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import streamlit as st
 
@@ -44,7 +45,7 @@ def inicializar_estado() -> None:
     if "perfil" not in st.session_state:
         st.session_state.perfil = "agente"
     if "session_id" not in st.session_state:
-        st.session_state.session_id = "streamlit"
+        st.session_state.session_id = f"streamlit-{uuid4()}"
 
 
 @st.cache_resource(show_spinner=False)
@@ -77,6 +78,8 @@ def dibujar_barra_lateral() -> None:
         )
         if perfil != st.session_state.perfil:
             st.session_state.perfil = perfil
+            st.session_state.mensajes = []
+            st.session_state.pop("pendiente", None)
             st.toast(f"Perfil cambiado a {perfil}")
 
         st.divider()

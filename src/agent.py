@@ -181,6 +181,7 @@ class AsistenteMesaAyuda:
         """Cadena ``prompt | llm | parser`` envuelta con historial de mensajes."""
         if self._cadena is None:
             from langchain_core.output_parsers import StrOutputParser
+            from langchain_core.runnables import ConfigurableFieldSpec
             from langchain_core.runnables.history import RunnableWithMessageHistory
 
             base = prompts.construir_prompt_chat() | self.llm | StrOutputParser()
@@ -188,9 +189,15 @@ class AsistenteMesaAyuda:
 
             self._cadena = RunnableWithMessageHistory(
                 base,
-                lambda session_id: memory.obtener_historial(session_id, resumidor),
+                lambda session_id, perfil: memory.obtener_historial(
+                    session_id, resumidor, perfil=perfil
+                ),
                 input_messages_key="pregunta",
                 history_messages_key="historial",
+                history_factory_config=[
+                    ConfigurableFieldSpec(id="session_id", annotation=str),
+                    ConfigurableFieldSpec(id="perfil", annotation=str),
+                ],
             )
         return self._cadena
 
@@ -200,14 +207,14 @@ class AsistenteMesaAyuda:
     def responder(
         self,
         consulta: str,
-        perfil: str = "agente",
+        perfil: str = "usuario_final",
         session_id: str = "default",
     ) -> RespuestaAsistente:
         """Responde una consulta aplicando todo el pipeline.
 
         Args:
             consulta: Pregunta del agente o del colaborador.
-            perfil: ``agente`` o ``usuario_final``.
+            perfil: ``agente`` o ``usuario_final``; sin perfil se aplica el restrictivo.
             session_id: Identificador de la conversación, para la memoria.
 
         Returns:
@@ -235,7 +242,7 @@ class AsistenteMesaAyuda:
         )
 
         # 3. Datos estructurados por SQL parametrizado.
-        datos_itsm = consultar_datos_estructurados(consulta, self.conector)
+        datos_itsm = consultar_datos_estructurados(consulta, self.conector, perfil=perfil)
 
         # 4. Enmascarado, antes de cualquier salida hacia el proveedor.
         contexto_crudo = formatear_contexto(fragmentos)
@@ -267,7 +274,7 @@ class AsistenteMesaAyuda:
                 "datos_itsm": datos_enmascarados.texto or "(sin datos estructurados)",
                 "perfil": perfil,
             },
-            config=configurar_callbacks({"configurable": {"session_id": session_id}}),
+            config=configurar_callbacks({"configurable": {"session_id": session_id, "perfil": perfil}}),
             _componente_ep3="modelo",
         )
         texto = str(getattr(salida, "content", salida)).strip()

@@ -227,7 +227,8 @@ def observar_consulta(pipeline: str, operacion: str = 'consulta'):
                     c = self.servicio.contexto
                     identidad = (c.usuario_id, c.sesion_id, c.perfil)
                 else:
-                    perfil = args[0] if args else kwargs.get('perfil', 'agente')
+                    from src.guardrails import normalizar_perfil
+                    perfil = normalizar_perfil(args[0] if args else kwargs.get('perfil', 'usuario_final'))
                     sesion = args[1] if len(args) > 1 else kwargs.get('session_id', 'default')
                     identidad = (sesion, perfil)
                 contexto = recolector.iniciar(pipeline, identidad)

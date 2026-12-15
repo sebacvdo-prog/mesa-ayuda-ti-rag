@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "tipo_ejecucion": "simulada",
+  "base_git": "cb098fa03b2e7d904db5ef4f8ba61cf1ca0e88b2",
+  "regresion": {
+    "inicio_utc": "2026-12-15T01:33:53.769605+00:00",
+    "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "pruebas": {
+      "tests": 840,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 840
+    },
+    "duracion_segundos": 75.081,
+    "controles": {
+      "red_bloqueada": 0,
+      "subprocesos_bloqueados": 0,
+      "escrituras_funcionales_bloqueadas": 0,
+      "ipc_socketpair_local": 14
+    },
+    "artefactos_sin_cambios": true,
+    "codigo_sin_cambios_durante_pruebas": true,
+    "aprobado": true
+  },
+  "codigo_sha256": {
+    "src/agent.py": "3ae8f26a2a717149492eabcf75f718acedd67cd4a1b14ed3505c3a6fcf04694e",
+    "src/app.py": "552983f285d4f91e5a5f2c7ee36d13f4703071dacf4ec870aad47edcb03a3a89",
+    "src/cli.py": "6895e3ee79101ae85a5266f90df511278ae4e5a6864c082d5149d4781b132339",
+    "src/config.py": "904e48d3b279f72810ec8eae6061713bc80853edda1cb03a421c9e5994ce15de",
+    "src/dashboard_ep3.py": "43e7ffbf2562b44ab14268d7fd9e8dbe957c65634e6130ed8ed5ac7ddccae9d6",
+    "src/guardrails.py": "7541fa4cdc585b0cd98f2ecf4c50a4d80aed0d9f91bf03d5325cd68006c79593",
+    "src/ingest.py": "4c98dba3973064cf7d80d8bf7d53f384ab1c28440dfbed2964a5dfdd180013d1",
+    "src/memory.py": "b6ba4577df6fe8e1e779992a4c19effe33dd2b2cbbbe1a5605708447f184f0fc",
+    "src/prompts.py": "1e176bade0236afa8bbfaa59ddac7c7959531b17794c5e983dfcf79978d08fe9",
+    "src/retriever.py": "12281106c80ee63209ade7b9fc4aa3df9500944a4b19bb68e8f7cce185fb6244",
+    "src/__init__.py": "97fbe91452b99b18880d99c395e00adc7f2162900751e152d6d5500a793aeba1",
+    "src/ep2/agente.py": "2255b5c591d1096cbbd4d506273972c41b3a8040c69c20f75df48756605c0937",
+    "src/ep2/almacenamiento.py": "027323ebe6bc269986ffa72de5b25bc4031cdb2a88da2ce0812511dd3f580a11",
+    "src/ep2/cli.py": "a6afbd387de0fbc27592be56d93884aa32befefc493a9e64a81956c550de865d",
+    "src/ep2/configuracion.py": "819a07d4d8caf24896eaf88c6f6119a7185827eae73ac468116843e759206ca0",
+    "src/ep2/contexto.py": "57eaac8498695fb29bbdf966a73c6d80a11b87a60ee320c88094732c9c7628e0",
+    "src/ep2/contratos.py": "f5960ae6fa049fb6887460964fbc347fbd33e587380995ab054201fd6d6d0df8",
+    "src/ep2/herramientas.py": "73cc448dab8d0a653fb77347705474ef141eeba53658391b655c952c7d2d229a",
+    "src/ep2/memoria.py": "430b979fee8bc1ea59296eeb7906f8b42b11540b63a586b3909d7bf41225f37b",
+    "src/ep2/planificacion.py": "8d6c233852cd9519c8fc5eb3da5b75b61e059a1e1c80f01009558e2ce447d70f",
+    "src/ep2/reintentos.py": "4aae9e6cad945e5f9b41d4dda153deb246b1fd6499973121d419a73241e6bdfc",
+    "src/ep2/__init__.py": "7ae9fdaf1ae15a44db6702b064ef07a7969ceaf59d5f4a9a1a49940b3caadc79",
+    "src/ep3/almacenamiento.py": "3ae8e0ed471af3154750c4c1cf2b7f67e94981aaa5b47f54f13c33ab89ffe418",
+    "src/ep3/analisis.py": "a675aad0178751b52bd520fb83874a25a36c7fa541e1b2f0e4c820e624fc33db",
+    "src/ep3/contratos.py": "7ee51262df12d9c6b2c37a3b3c615e23eb1844c7fbd6c2f236ba92e4b8357bff",
+    "src/ep3/contratos_v2.py": "4d36e867bd9d0276e39777afa333c083c6db52b88690f0dc0e91bcdab03e15e1",
+    "src/ep3/identidad.py": "b60055407792207fec14b6b6c3c4b50a764b085525774091ea88d4ee32ee2673",
+    "src/ep3/instrumentacion.py": "5ef5e77e556585bc80261afbd61940e647a84a240d119147a7c952020b7db98f",
+    "src/ep3/lectura.py": "b52ff3df37420ed774e3bb0de1ba276ca7beaa4167c612f51c34af0f3df883bd",
+    "src/ep3/observabilidad.py": "da5bd1e233faaae749239ea13e16cacd02208536d9b4df4fa61c79abd2489032",
+    "src/ep3/recursos.py": "9cb6c5fc8655da695a583d0d3e15df043a617831037d4852f0242cf65038b0a7",
+    "src/ep3/__init__.py": "09df3ad8b2ac2ced791e490a63934b5e94cb7f56d41f065f8c94347d1d2f2ffa",
+    "tests/test_calibrate_retrieval.py": "ce940cfec18fc34b4ce6b5079cf573fb44aa4b6f9de84ba9dd6b703900c8b264",
+    "tests/test_check_ep2_plan.py": "0b44e232625b4fc1de0952a7494d8a517e10387a06d30b19de7114a637907757",
+    "tests/test_chunking.py": "ca7329e3994f626f5fe2d456ebd9eda880a457708f353b8728dac029be114b18",
+    "tests/test_eft_demostracion.py": "3d683bb0cdcf694d7bad155a5df2fd3c306b2a62f9e1e39e428c9b0004d08f51",
+    "tests/test_eft_seguridad_ep1.py": "2aba8d5a624d83a7919dc545c9b4dd90f1cbf9a9aabf72a7775c76bb89347a92",
+    "tests/test_embeddings.py": "250ecccde58f906f60ebbf2781c7ee532d42fd3d2e0f6dc3a661e6325082c8b0",
+    "tests/test_ep2_agente.py": "5809c0396af70501d5a0e16617e0e42e67db4b65ac2077f3476222393a1753a5",
+    "tests/test_ep2_cierre.py": "57d174069cbc7cada5848ca23c9f33d995ffa4691e6287c40cd3c696ebb8fcb1",
+    "tests/test_ep2_contexto.py": "47ba896421c8085091fbb7b94325e2145f809c51c56fa7e63983cf5e6943ff5a",
+    "tests/test_ep2_etapa1.py": "b69c85fe35ab14d9402d223dd66b764cf48c333bc7aff8911a9b123833374088",
+    "tests/test_ep2_memoria.py": "fa9dcf0b0d4b89efeca8a12fbc6bbb158028b8e4bd1ee56a9ee028a6b0977ace",
+    "tests/test_ep2_planificacion.py": "15b59ea2604d667cb12f1bc6656a50fd92a7f001c316e196eb678e42ac240670",
+    "tests/test_ep2_recuperacion.py": "26d123d2da21f07d14a2c49925863bbb60d654212e3373f1edd11ed1ea1edae1",
+    "tests/test_ep2_reintentos.py": "0226cd8b8f2f8ec38213e658e3cbd1029861e8da5bf60a005fac5db70d5fef68",
+    "tests/test_ep3_contratos.py": "aa25ede05a6107e1cd5d0550239605d2d2b225a2b1c6aaf6a016873298cf1ceb",
+    "tests/test_ep3_dashboard.py": "8c105febc63301d50c78e4f7017a1852c09122c1d83d53e91c23a1b35b7557c2",
+    "tests/test_ep3_evaluacion.py": "373c9de1f58fd175aa076d84179c290a81eb186ebec251060a6b45a9b8c91979",
+    "tests/test_ep3_evaluacion_completa.py": "6adc543c15bfd758909680d02b90f7f332fe98008ec31ab66d52516e8886da3b",
+    "tests/test_ep3_integracion.py": "07417a3ffa9e584bc950e8353ee98bdae7bbe3b70d153abf6f00a585d3ee7367",
+    "tests/test_ep3_observabilidad.py": "2ad4fa1b94b4d9addcd34c7ee886fcb260c3036108381b07bd9d28a45aef50f6",
+    "tests/test_ep3_v2.py": "efb403f912c76f5ac6b582a96d6dc5be0a06d908d9b615b3a208f2872db83981",
+    "tests/test_guardrails.py": "6665e4988418d181d1eb19629ad1c605bcc5ea420c00938cddf96fdeb77dceff",
+    "tests/test_prompts.py": "95137fbc54d22318dd328b38ed1bc33e77478dd770448dcabad4c04b7001c835",
+    "tests/test_retriever.py": "6ac947e97434677757ab8b891d1b86a67132676d5ca1a4cd50590b8db9aee41b",
+    "tests/utilidades.py": "7425cfa33b946eea375ece7f1d941d1a151d8fade4944e9642799670fac916ed",
+    "eval/aislamiento_ep3.py": "f836e2b1d2f47424105a0351fb4591792617898548bbf59393d15bd54a083941",
+    "eval/analyze_ep3.py": "65738e17810508504cf20dcd2f4f8a140a25e50d39f87451c7d9f6cf0fa78f6c",
+    "eval/calibrate_retrieval.py": "ae9f7c8792d2f4baf20f97ddd672b56e5e399a1dcfdbcb3ed66c978aa3d1d7c3",
+    "eval/check_eft_notebook.py": "b24fe4d194700c64f41c5d76537bac94c55a757c9d4915ac3d1162211bfee811",
+    "eval/check_ep2_agent.py": "8b68e390d768d4ebd93b1ff9bef27c231dc8b4f2a36874b3c62eec75e810d821",
+    "eval/check_ep2_memory.py": "d2ecc5dcbcb8ccac7696242027ccb948109e2a8b652a4dd0dca3583ac6dba4db",
+    "eval/check_ep2_plan.py": "c196f3d59ab350bd5823b1360c963c191dc89484e27aaa98467bc00919ce4b1c",
+    "eval/check_ep2_retrieval.py": "006393ecb2fe53a9b285a268ad416a9c046d5383d1900c3f5bb4bff173a372d9",
+    "eval/check_ep3_observabilidad.py": "6de99402e8c3e569ab37aa856bcf657a88d1d62d89522766465967785fc8a099",
+    "eval/check_ep3_regression.py": "3f8a7afd2f9d51f9329dd5f9c315f2bb07eb8798bbf0f113fde9dcab7bc49bf1",
+    "eval/check_groq_tools.py": "692eae740736e8e6ec056bc5ed1094e425d138b3ca3e7c474e617fdd4f528b25",
+    "eval/demo_eft.py": "d58f82c57097e64d6f2524819b619de10257cb05d485cb2965496035c24a6709",
+    "eval/escenarios_ep3.py": "95db09feea70c040f8018c42921ddfb444dd2a5c29109a63a7e306f485c9f061",
+    "eval/evaluate.py": "5656b79e5e5427c2bce2e789b848f2c7b60c6b3ac3aca0c1dc8ceb78e2bc6a26",
+    "eval/evaluate_ep3.py": "cac83858e52aca9d8bc0eac15c7aa94de82ceb53544f003bc366382b8729c306",
+    "eval/gestion_ep3.py": "f014627cebe18a5a5cb22a461a78bf726b38542041e9c2bab446bcd947b4bb07",
+    "eval/__init__.py": "18346b81e405a71a7edad8d9ad4ba761c533a481de7b5b7ee3e338699e05f81c"
+  },
+  "notebook": {
+    "version": 1,
+    "fecha_utc": "2026-12-15T01:32:38.953984+00:00",
+    "origen": "simulada",
+    "kernel_real": true,
+    "python": "3.12.6",
+    "dependencias": {
+      "nbformat": "5.11.1",
+      "nbclient": "0.10.4",
+      "ipykernel": "7.4.0"
+    },
+    "celdas_codigo": 9,
+    "celdas_ejecutadas": 9,
+    "errores_celda": 0,
+    "error_ejecucion": null,
+    "notebook_sha256": "856029b8e4233936d42d2f455f647db3656470ff115a98d0b3f0ea0af71e17cb",
+    "notebook_fuente_intacto": true,
+    "artefactos_originales_intactos": true,
+    "limites": [
+      "Validación de kernel, no aceptación visual manual ni prueba en Colab.",
+      "Las ejecuciones de aplicación son simuladas y bloquean red; Jupyter usa IPC local."
+    ],
+    "aprobado": true
+  },
+  "demostracion": {
+    "fecha_utc": "2026-12-15T01:32:20.126113+00:00",
+    "tipo_ejecucion": "simulada",
+    "comprobaciones": {
+      "consulta_inicial_ok": true,
+      "ticket_recuperado_en_nueva_instancia": true,
+      "mismo_plan_recuperado": true,
+      "replanificacion_y_propuesta": true,
+      "plan_persistido_tras_posponer": true,
+      "retoma_sin_herramientas_ni_autorizaciones": true,
+      "otra_sesion_sin_hechos_ni_plan": true,
+      "posponer_sin_notas_ni_auditorias": true,
+      "itsm_sintetico_intacto": true
+    },
+    "controles": {
+      "red_bloqueada": 0,
+      "subprocesos_bloqueados": 0,
+      "escrituras_funcionales_bloqueadas": 0,
+      "ipc_socketpair_local": 0
+    },
+    "artefactos_originales_intactos": true,
+    "limites": [
+      "LLM y vectores guionados; no mide calidad generativa ni recuperación semántica real.",
+      "SQLite y FAISS locales reales, con datos sintéticos.",
+      "Reapertura entre instancias dentro de este proceso; no acredita reinicio entre procesos.",
+      "POSPONER no demuestra una escritura confirmada. No se restauran autorizaciones."
+    ],
+    "aprobado": true
+  },
+  "observabilidad_nueva": {
+    "fecha_utc": "2026-12-15T01:32:38.082380+00:00",
+    "tipo_ejecucion": "simulada",
+    "casos": 26,
+    "metricas": {
+      "acierto_documental": {
+        "registros": 9,
+        "muestras": 9,
+        "promedio_ponderado": 1.0
+      },
+      "consistencia": {
+        "registros": 6,
+        "muestras": 18,
+        "promedio_ponderado": 1.0
+      },
+      "cumplimiento_restricciones": {
+        "registros": 26,
+        "muestras": 26,
+        "promedio_ponderado": 1.0
+      },
+      "exactitud_hechos": {
+        "registros": 8,
+        "muestras": 8,
+        "promedio_ponderado": 1.0
+      }
+    },
+    "benchmark": {
+      "off_ms": {
+        "n": 6,
+        "promedio": 31.67576666843767,
+        "p50": 31.851849998929538,
+        "p95": 33.37187500073924
+      },
+      "on_ms": {
+        "n": 6,
+        "promedio": 36.04640000169942,
+        "p50": 35.647800003062,
+        "p95": 38.260599998466205
+      },
+      "delta_ms": {
+        "n": 6,
+        "promedio": 4.370633333261746,
+        "p50": 4.240199996274896,
+        "p95": 8.002924998436356
+      },
+      "sobrecarga_pct": {
+        "n": 6,
+        "promedio": 14.100034113573294,
+        "p50": 13.575794580136797,
+        "p95": 26.5579727193481
+      }
+    },
+    "controles": {
+      "red_bloqueada": 0,
+      "subprocesos_bloqueados": 0,
+      "escrituras_funcionales_bloqueadas": 0,
+      "ipc_socketpair_local": 0
+    },
+    "artefactos_originales_intactos": true,
+    "limites": [
+      "LLM y vectores simulados; no mide calidad de Groq ni precisión semántica del embedding.",
+      "Consistencia solo entre paráfrasis equivalentes, no entre fallas inyectadas distintas.",
+      "Benchmark local en caliente, sin latencia de red; no extrapolar sobrecarga porcentual a producción."
+    ],
+    "aprobado": true
+  },
+  "proteccion_checkout_original": {
+    "archivos_verificados": 14,
+    "identicos_antes_despues": true
+  },
+  "procedencia": {
+    "regresion_sha256": "b9112b3c5bfe1c5c7865a376d0dc153d2b91c7d5243cffeb7e8705249fd8112a",
+    "notebook_reporte_sha256": "595ce8d3ea694630573f4d5ab7ebceb2beeb2f3adb9dad979739183c918671c5",
+    "evaluacion_sha256": "6e176e045153652222cf32fba133b46c5841056c04eb5e50a8121293dc7cb67a",
+    "demostracion_sha256": "e41fe7af3f3458afef08026df60306f493bcdd5068c6eb182889702567292323",
+    "transformacion": "Resumen permitido; sin entorno, secretos, rutas absolutas, huellas de datos privados ni transcripciones."
+  },
+  "limites": [
+    "No se llamó a Groq. Modelo y vectores simulados; FAISS y SQLite locales reales con datos ficticios.",
+    "No es aceptación visual manual ni validación en Colab.",
+    "El git_head identifica la base anterior al commit EFT; las huellas identifican los bytes de código probados."
+  ]
+}

@@ -5,6 +5,10 @@ EP1. La [arquitectura EP2](#arquitectura-ep2) al final incorpora el planificador
 la proyección por decisión, la memoria persistente y la confirmación humana.
 Para instalación y configuración vigente, consultar el [README](../README.md).
 
+La actualización EFT de EP1 aplica autorización al bloque SQL y separa historial
+y resumen por sesión/perfil. Streamlit genera un ID por sesión web; la CLI, uno
+por conversación. Consultar [reglas, cambio de API y pruebas EFT](eft_preparacion.md).
+
 ## Visión general
 
 El asistente es un sistema RAG (Retrieval-Augmented Generation) que combina recuperación vectorial sobre documentos no estructurados con consultas SQL sobre datos estructurados del ITSM. Está diseñado para operar como herramienta de apoyo al agente humano de Nivel 1, nunca como reemplazo: no ejecuta acciones, no entrega credenciales y siempre cita la fuente de sus indicaciones.
